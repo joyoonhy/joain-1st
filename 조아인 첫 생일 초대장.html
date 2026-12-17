@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>조아인의 첫 번째 생일에 초대합니다</title>
+
+  <!-- 카카오톡 등 SNS 공유 시 보여질 미리보기 (Open Graph) 태그 -->
+  <!-- 실제 깃허브 페이지 배포 시 og:image에는 https://아이디.github.io/저장소명/preview.png.jpg 형태의 전체 주소를 넣으면 더욱 확실하게 표시됩니다. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="조아인(Jo A in)의 첫 번째 생일에 초대합니다">
+  <meta property="og:description" content="2027년 1월 24일 일요일 오후 12시 · 아인이의 첫돌을 함께 축하해주세요.">
+  <meta property="og:image" content="preview.png.jpg">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: 고운바탕, 노토세리프, 노토산스 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Serif+KR:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            hanji: '#FAF8F5',
+            ivory: '#F5F0E8',
+            gold: '#B6935B',
+            goldLight: '#D8C39E',
+            ink: '#2F2A26',
+            inkLight: '#6B625B',
+            saekdongPink: '#D97B93',
+            saekdongBlue: '#6B8FB5',
+            saekdongGreen: '#7CA382',
+            saekdongYellow: '#DFB664',
+            saekdongRed: '#C86D6D',
+          },
+          fontFamily: {
+            serif: ['"Gowun Batang"', '"Noto Serif KR"', 'serif'],
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 부드러운 한지 질감 느낌의 배경 패턴 */
+    body {
+      background-color: #EBE6DD;
+      background-image: radial-gradient(#d8d0c3 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+      color: #2F2A26;
+      font-family: 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .invitation-wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #FAF8F5;
+      min-height: 100vh;
+      box-shadow: 0 20px 50px rgba(47, 42, 38, 0.08);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 상단 색동 얇은 포인트 라인 */
+    .saekdong-bar {
+      height: 5px;
+      width: 100%;
+      display: flex;
+    }
+
+    /* 전통 문양 구분선 느낌 */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 2rem 0;
+    }
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D8C39E, transparent);
+    }
+
+    /* 스크롤 등장 애니메이션 */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 토스트 메시지 애니메이션 */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="invitation-wrap">
+    <!-- 상단 색동 포인트 바 -->
+    <div class="saekdong-bar" aria-hidden="true">
+      <div class="flex-1 bg-saekdongPink"></div>
+      <div class="flex-1 bg-saekdongYellow"></div>
+      <div class="flex-1 bg-saekdongGreen"></div>
+      <div class="flex-1 bg-saekdongBlue"></div>
+      <div class="flex-1 bg-saekdongRed"></div>
+    </div>
+
+    <!-- 1. 메인 표지 섹션 -->
+    <header class="pt-10 pb-8 px-6 text-center">
+      <p class="font-serif text-xs tracking-[0.35em] text-gold uppercase mb-3">
+        First Birthday
+      </p>
+      <h1 class="font-serif text-3xl font-bold text-ink tracking-wider mb-1">
+        조 아 인
+      </h1>
+      <p class="font-serif text-sm text-inkLight tracking-widest mb-6">
+        Jo A in
+      </p>
+
+      <!-- 메인 사진 (main.png.png) -->
+      <div class="relative mx-auto max-w-[360px] rounded-t-[180px] rounded-b-2xl overflow-hidden border-2 border-goldLight/60 shadow-lg bg-white p-2">
+        <div class="rounded-t-[172px] rounded-b-xl overflow-hidden aspect-[3/4] bg-white">
+          <img
+            src="./main.png.png"
+            alt="조아인 첫 생일 메인 사진"
+            class="w-full h-full object-cover object-center"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x800/FAF8F5/B6935B?text=main.png.png';"
+          >
+        </div>
+      </div>
+
+      <!-- 생년월일 및 돌잔치 일시 요약 -->
+      <div class="mt-8 space-y-2">
+        <p class="font-serif text-sm text-gold tracking-widest">
+          26.01.27 <span class="text-inkLight/50 mx-1">|</span> 태어난 날
+        </p>
+        <p class="font-serif text-lg font-bold text-ink tracking-wide pt-1">
+          27.01.24 일요일 오후 12시
+        </p>
+        <p class="text-xs text-inkLight">
+          파주 헤이리 프레베 스튜디오
+        </p>
+      </div>
+    </header>
+
+    <!-- 전통 꽃/마름모 구분선 -->
+    <div class="px-8">
+      <div class="divider">
+        <span class="text-gold text-xs">✦</span>
+      </div>
+    </div>
+
+    <!-- 2. 초대 문구 섹션 -->
+    <section class="px-8 py-6 text-center fade-up">
+      <p class="font-serif text-xs tracking-[0.25em] text-gold mb-4">INVITATION</p>
+      <h2 class="font-serif text-xl font-bold text-ink mb-6 leading-relaxed">
+        아인이의 첫 번째 생일에<br>소중한 분들을 초대합니다
+      </h2>
+      <div class="font-serif text-[15px] leading-8 text-inkLight space-y-4">
+        <p>
+          어느덧 햇살처럼 밝고 건강하게 자라<br>
+          첫 번째 생일을 맞이한 우리 아인.
+        </p>
+        <p>
+          지난 1년간 아인이를 아껴주시고<br>
+          사랑으로 지켜봐 주신 분들께 감사드리며<br>
+          기쁨을 함께 나누는 자리를 마련했습니다.
+        </p>
+        <p>
+          귀한 걸음 하시어<br>
+          아인이의 앞날을 따뜻하게 축복해 주세요.
+        </p>
+      </div>
+
+      <!-- 부모님 성함 (필요시 수정) -->
+      <div class="mt-8 pt-6 border-t border-goldLight/40 inline-block px-6">
+        <p class="font-serif text-sm text-ink tracking-wide">
+          아빠 <span class="font-bold">조OO</span> · 엄마 <span class="font-bold">OOO</span> 의 딸 <span class="font-bold text-gold">아인</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- 3. D-Day 및 2027년 1월 달력 섹션 -->
+    <section class="mx-5 my-8 py-8 px-5 bg-white rounded-2xl border border-goldLight/50 shadow-sm text-center fade-up">
+      <p class="font-serif text-xs tracking-[0.25em] text-gold mb-2">THE DAY</p>
+      <p class="font-serif text-lg font-bold text-ink mb-1">2027년 1월 24일</p>
+      <p class="text-sm text-inkLight mb-5">일요일 오후 12시</p>
+
+      <!-- 실시간 D-Day 카운터 -->
+      <div id="dday-box" class="inline-flex items-center gap-2 bg-ivory border border-goldLight/60 rounded-full px-5 py-2 mb-7">
+        <span class="w-2 h-2 rounded-full bg-saekdongPink animate-pulse"></span>
+        <span id="dday-text" class="font-serif text-sm font-bold text-ink">
+          D-Day 계산 중...
+        </span>
+      </div>
+
+      <!-- 2027년 1월 달력 -->
+      <div class="max-w-[300px] mx-auto pt-4 border-t border-ivory">
+        <div class="flex justify-between items-center mb-4 px-2">
+          <span class="font-serif text-base font-bold text-ink">2027.01</span>
+          <span class="text-xs text-inkLight">January</span>
+        </div>
+        <div class="grid grid-cols-7 gap-y-3 text-xs font-medium text-inkLight mb-2">
+          <div class="text-saekdongRed">일</div>
+          <div>월</div>
+          <div>화</div>
+          <div>수</div>
+          <div>목</div>
+          <div>금</div>
+          <div class="text-saekdongBlue">토</div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-y-2 text-sm font-serif">
+          <!-- JavaScript로 2027년 1월 달력이 자동 생성됩니다 (1일: 금요일, 총 31일) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 갤러리 / 포인트 이미지 섹션 (preview.png.jpg) -->
+    <section class="px-6 py-8 text-center fade-up">
+      <p class="font-serif text-xs tracking-[0.25em] text-gold mb-2">MOMENT</p>
+      <h2 class="font-serif text-lg font-bold text-ink mb-6">
+        사랑스러운 아인이의 순간
+      </h2>
+
+      <div class="rounded-2xl overflow-hidden border border-goldLight/60 shadow-md bg-white p-2">
+        <div class="rounded-xl overflow-hidden aspect-[4/5]">
+          <img
+            src="./preview.png.jpg"
+            alt="조아인 기념 촬영 사진"
+            class="w-full h-full object-cover object-center"
+            onerror="this.onerror=null; this.src='https://placehold.co/600x750/FAF8F5/B6935B?text=preview.png.jpg';"
+          >
+        </div>
+      </div>
+      <p class="font-serif text-xs text-inkLight mt-4 tracking-wide">
+        "너의 모든 날들이 반짝이기를"
+      </p>
+    </section>
+
+    <!-- 구분선 -->
+    <div class="px-8">
+      <div class="divider">
+        <span class="text-gold text-xs">✦</span>
+      </div>
+    </div>
+
+    <!-- 5. 오시는 길 섹션 -->
+    <section class="px-6 py-6 text-center fade-up">
+      <p class="font-serif text-xs tracking-[0.25em] text-gold mb-2">LOCATION</p>
+      <h2 class="font-serif text-xl font-bold text-ink mb-4">오시는 길</h2>
+
+      <div class="bg-white rounded-2xl border border-goldLight/50 p-6 shadow-sm">
+        <p id="venue-name" class="font-serif text-lg font-bold text-ink mb-1">
+          파주 헤이리 프레베 스튜디오
+        </p>
+        <p id="venue-address" class="text-sm text-inkLight mb-5 leading-relaxed">
+          경기도 파주시 탄현면 헤이리마을길 (프레베 스튜디오)
+        </p>
+
+        <!-- 주소 복사 버튼 -->
+        <button
+          type="button"
+          onclick="copyAddress()"
+          class="w-full py-3 px-4 rounded-xl bg-ivory hover:bg-goldLight/30 active:scale-[0.98] transition text-ink text-sm font-medium border border-goldLight/60 flex items-center justify-center gap-2 mb-5"
+        >
+          <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+          </svg>
+          주소 복사하기
+        </button>
+
+        <!-- 지도 앱 연동 버튼 (카카오맵, 네이버지도, 티맵) -->
+        <div class="grid grid-cols-3 gap-2">
+          <a
+            id="link-kakao"
+            href="https://map.kakao.com/link/search/%ED%8C%8C%EC%A3%BC%20%ED%97%A4%EC%9D%B4%EB%A6%AC%20%ED%94%84%EB%A0%88%EB%B2%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-2.5 px-2 rounded-xl bg-[#FEE500]/90 hover:bg-[#FEE500] text-[#191919] text-xs font-semibold flex flex-col items-center justify-center gap-1 transition active:scale-95"
+          >
+            <span>카카오맵</span>
+          </a>
+          <a
+            id="link-naver"
+            href="https://map.naver.com/v5/search/%ED%8C%8C%EC%A3%BC%20%ED%97%A4%EC%9D%B4%EB%A6%AC%20%ED%94%84%EB%A0%88%EB%B2%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-2.5 px-2 rounded-xl bg-[#03C75A]/90 hover:bg-[#03C75A] text-white text-xs font-semibold flex flex-col items-center justify-center gap-1 transition active:scale-95"
+          >
+            <span>네이버지도</span>
+          </a>
+          <a
+            id="link-tmap"
+            href="tmap://search?name=%ED%8C%8C%EC%A3%BC%20%ED%97%A4%EC%9D%B4%EB%A6%AC%20%ED%94%84%EB%A0%88%EB%B2%A0%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4"
+            class="py-2.5 px-2 rounded-xl bg-[#E11D48]/90 hover:bg-[#E11D48] text-white text-xs font-semibold flex flex-col items-center justify-center gap-1 transition active:scale-95"
+          >
+            <span>티맵</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 안내사항 -->
+      <div class="mt-5 text-left bg-ivory/70 rounded-xl p-4 border border-goldLight/40 text-xs text-inkLight leading-6">
+        <p class="font-semibold text-ink mb-1">안내 말씀</p>
+        <p>· 파주 헤이리 예술마을 내에 위치해 있으며, 지도 앱에서 <strong>'파주 헤이리 프레베 스튜디오'</strong>로 검색하시면 쉽게 오실 수 있습니다.</p>
+        <p>· 주차 공간 및 상세 안내는 방문 전 스튜디오 안내를 참고해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 6. 푸터 -->
+    <footer class="mt-10 pt-8 pb-12 px-6 bg-ivory border-t border-goldLight/40 text-center">
+      <p class="font-serif text-sm text-ink mb-2">
+        귀한 시간 내어 축하해 주셔서 감사합니다.
+      </p>
+      <p class="text-xs text-inkLight mb-5">
+        문의: 엄마 010-0000-0000 · 아빠 010-0000-0000
+      </p>
+      <p class="font-serif text-[11px] text-gold tracking-[0.2em]">
+        JO A IN · FIRST BIRTHDAY
+      </p>
+    </footer>
+
+    <!-- 하단 색동 포인트 바 -->
+    <div class="saekdong-bar" aria-hidden="true">
+      <div class="flex-1 bg-saekdongRed"></div>
+      <div class="flex-1 bg-saekdongBlue"></div>
+      <div class="flex-1 bg-saekdongGreen"></div>
+      <div class="flex-1 bg-saekdongYellow"></div>
+      <div class="flex-1 bg-saekdongPink"></div>
+    </div>
+  </main>
+
+  <!-- 복사 완료 토스트 메시지 -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-ink/90 text-white text-xs px-5 py-3 rounded-full shadow-lg opacity-0 pointer-events-none translate-y-2 z-50 whitespace-nowrap"
+  >
+    주소가 클립보드에 복사되었습니다.
+  </div>
+
+  <script>
+    // =========================================================================
+    // [설정 영역] 파주 헤이리 프레베 스튜디오
+    // =========================================================================
+    const EVENT_DATE = new Date('2027-01-24T12:00:00+09:00');
+    const VENUE_ADDRESS = '파주 헤이리 프레베 스튜디오';
+    const VENUE_QUERY = '파주 헤이리 프레베 스튜디오';
+
+    // 지도 버튼 URL 세팅
+    document.getElementById('link-kakao').href = `https://map.kakao.com/link/search/${encodeURIComponent(VENUE_QUERY)}`;
+    document.getElementById('link-naver').href = `https://map.naver.com/v5/search/${encodeURIComponent(VENUE_QUERY)}`;
+    document.getElementById('link-tmap').href = `tmap://search?name=${encodeURIComponent(VENUE_QUERY)}`;
+
+    // 1. D-Day 실시간 계산
+    function updateDDay() {
+      const now = new Date();
+      // 날짜 기준 차이 계산 (자정 기준)
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = new Date(2027, 0, 24); // 2027년 1월 24일 (월은 0부터 시작)
+      const diffTime = target.getTime() - today.getTime();
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      const ddayText = document.getElementById('dday-text');
+      if (diffDays > 0) {
+        ddayText.textContent = `아인이의 첫 생일까지 D-${diffDays}`;
+      } else if (diffDays === 0) {
+        ddayText.textContent = `오늘은 아인이의 첫 생일 D-Day!`;
+      } else {
+        ddayText.textContent = `첫 생일이 지났어요 D+${Math.abs(diffDays)}`;
+      }
+    }
+
+    // 2. 2027년 1월 달력 생성 (1일은 금요일, 총 31일)
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const startDay = 5; // 2027년 1월 1일 = 금요일 (일:0, 월:1, 화:2, 수:3, 목:4, 금:5, 토:6)
+      const totalDays = 31;
+      const highlightDay = 24;
+
+      let html = '';
+      // 앞쪽 빈 칸
+      for (let i = 0; i < startDay; i++) {
+        html += '<div></div>';
+      }
+
+      // 1일 ~ 31일
+      for (let day = 1; day <= totalDays; day++) {
+        const dayOfWeek = (startDay + day - 1) % 7;
+        let colorClass = 'text-ink';
+        if (dayOfWeek === 0) colorClass = 'text-saekdongRed';
+        if (dayOfWeek === 6) colorClass = 'text-saekdongBlue';
+
+        if (day === highlightDay) {
+          html += `
+            <div class="flex items-center justify-center">
+              <span class="w-8 h-8 rounded-full bg-saekdongPink text-white font-bold flex items-center justify-center shadow-sm">
+                ${day}
+              </span>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="flex items-center justify-center h-8 ${colorClass}">
+              ${day}
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    // 3. 주소 클립보드 복사 기능 (iFrame 호환)
+    function copyAddress() {
+      const addressEl = document.getElementById('venue-address');
+      const textToCopy = addressEl ? addressEl.innerText.trim() : VENUE_ADDRESS;
+
+      const textArea = document.createElement('textarea');
+      textArea.value = textToCopy;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('주소가 클립보드에 복사되었습니다.');
+      } catch (err) {
+        showToast('주소 복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2200);
+    }
+
+    // 4. 스크롤 등장 애니메이션
+    function setupScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.15 });
+
+      document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+    }
+
+    // 초기화
+    window.addEventListener('DOMContentLoaded', () => {
+      updateDDay();
+      renderCalendar();
+      setupScrollReveal();
+    });
+  </script>
+</body>
+</html>
